@@ -1,0 +1,4 @@
+id,name,email,age,status
+1,Lucas Flores,lucas@email.com,22,active
+2,Maria Garcia,maria@email.com,30,inactive
+3,Juan Lopez,juan@email.com,45,pending

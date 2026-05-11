@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<records>
+    <record>
+        <id>1</id>
+        <name>Lucas Flores</name>
+        <email>lucas@email.com</email>
+        <age>22</age>
+        <status>active</status>
+    </record>
+    <record>
+        <id>2</id>
+        <name>Maria Garcia</name>
+        <email>maria@email.com</email>
+        <age>30</age>
+        <status>inactive</status>
+    </record>
+    <record>
+        <id>3</id>
+        <name></name>
+        <email>juan@email.com</email>
+        <age>45</age>
+        <status>pending</status>
+    </record>
+</records>
