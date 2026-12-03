@@ -34,7 +34,7 @@ def validate_csv(filepath):
       - passed  (list of row numbers that passed)
       - errors  (list of dicts describing each failure)
     """
-    errors = []
+    errors = [] 
     passed = []
 
     # --- File existence check (a QA must always check preconditions) ---
@@ -45,8 +45,10 @@ def validate_csv(filepath):
     if os.path.getsize(filepath) == 0:
         raise ValueError("File is empty.")
 
-    df = pd.read_csv(filepath)
+    df = pd.read_csv(filepath)   ["IdNumber", "name", "email", "age", "status"] 
 
+
+    ["id", "name", "email", "age", "status"]
     # --- Column presence check ---
     missing_cols = [
         col for col in CSV_RULES["required_columns"]
@@ -59,16 +61,24 @@ def validate_csv(filepath):
     for index, row in df.iterrows():
         row_errors = []
         row_num = index + 2  # +2 because index is 0-based and row 1 is the header
-
+        # 1,Lucas Flores,lucas@email.com,22,active #0
+        # A,Lucas Flores,lucas@email.com,22,active #1
+        # A,Lucas Flores,lucas.email.com,22,active #2
+        
         for col, rules in CSV_RULES["column_rules"].items():
-            value = row[col]
-            field_errors = _validate_field(value, col, rules)
-            row_errors.extend(field_errors)
+            #A
+            value = row[col] # A
+            field_errors = _validate_field(value, col, rules) #["Your Email id is not validide"]
+            # row_errors = ["Your Email id is not validide"]
+            row_errors.extend(field_errors) #["Id is not valid"],["Your Email id is not validide"]
 
-        if row_errors:
+        if row_errors:     
             errors.append({"row": row_num, "issues": row_errors})
+             #3 , "Id is not valid"]
+             #4,["Id is not valid"],["Your Email id is not validide"]
+
         else:
-            passed.append(row_num)
+            passed.append(row_num) #1
 
     return {
         "total_rows": len(df),
@@ -105,7 +115,7 @@ def validate_xml(filepath):
 
     if len(records) == 0:
         raise ValueError("XML file contains no <record> elements.")
-
+     
     for i, record in enumerate(records):
         row_num = i + 1
         row_errors = []
@@ -146,11 +156,11 @@ def _validate_field(value, col_name, rules):
     # Integer check
     if rules["type"] == "int":
         try:
-            val = int(value)
+            val = int(value) #1
         except (ValueError, TypeError):
             field_errors.append(f"'{col_name}' must be an integer, got '{value}'")
             return field_errors
-
+                          
         if "min" in rules and val < rules["min"]:
             field_errors.append(
                 f"'{col_name}' value {val} is below minimum ({rules['min']})"
@@ -162,15 +172,15 @@ def _validate_field(value, col_name, rules):
 
     # String length check
     elif rules["type"] == "str":
-        val = str(value).strip()
+        val = str(value).strip()  # " urwashi    "  "urwashi"
         if "min_length" in rules and len(val) < rules["min_length"]:
             field_errors.append(
                 f"'{col_name}' is too short (min {rules['min_length']} chars)"
             )
 
-    # Basic email format check
-    elif rules["type"] == "email":
-        val = str(value).strip()
+    # Basic email format check   lucas@email.com ["lucas","email.com"]
+    elif rules["type"] == "email":    #@email.com ["","email.com"]
+        val = str(value).strip()      #LUCAS@ ["lucas"]
         parts = val.split("@")
         local_missing = len(parts) < 2 or parts[0] == ""
         domain_invalid = len(parts) < 2 or "." not in parts[-1]

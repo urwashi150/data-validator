@@ -58,8 +58,13 @@ relevant to SaaS implementation environments.
 Data-validator/
 ├── src/
 │   └── validator.py        # Core validation logic
-├── tests/
-│   └── test_validator.py   # 37 pytest test cases
+├── test/
+│   ├── conftest.py         # Shared pytest fixtures
+│   ├── test_csv_happy_path.py
+│   ├── test_csv_error_detection.py
+│   ├── test_csv_edge_cases.py
+│   ├── test_field_validation.py
+│   └── test_xml.py         # 37 pytest test cases
 ├── data/
 │   ├── sample_valid.csv
 │   ├── sample_invalid.csv
@@ -86,12 +91,12 @@ python run.py
 
 **Run the test suite:**
 ```bash
-pytest tests/test_validator.py -v
+pytest test -v
 ```
 
 **Generate HTML report:**
 ```bash
-pytest tests/test_validator.py -v --html=reports/report.html --self-contained-html
+pytest test -v --html=reports/report.html --self-contained-html
 ```
 
 ---
